@@ -25,8 +25,15 @@ class PostgresLegajoRepository:
 
     async def existe_dni_en_cohorte(self, cohorte_id: UUID, dni: str) -> bool:
         result = await self._db.scalar(
-            select(Legajo.id).where(Legajo.cohorte_id == cohorte_id, Legajo.dni == dni).limit(2) # dni puede aparecer hasta 2 veces en una cohorte
+            select(func.count(Legajo.id)).where(Legajo.cohorte_id == cohorte_id, Legajo.dni == dni) # dni puede aparecer hasta 2 veces en una cohorte
         )
+        return result is not None and result > 1
+    
+    async def dni_tiene_misma_carrera_en_cohorte(self, cohorte_id: UUID, dni: str, carrera_elegida: str) -> bool:
+        result = await self._db.scalar(
+            select(Legajo.id).where(Legajo.cohorte_id == cohorte_id, Legajo.dni == dni, Legajo.carrera_elegida == carrera_elegida)
+        )
+
         return result is not None
 
     async def crear(self, datos: dict[str, Any]) -> Legajo:

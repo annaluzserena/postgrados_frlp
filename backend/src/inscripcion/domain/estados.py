@@ -11,6 +11,10 @@ TRANSICIONES = {
         "COMPLETADO": {"VENCIDO"},
         "ACTIVO": {"GRADUADO"},
     },
+    "ENLACE": {
+        "BORRADOR": {"PENDIENTE"},
+        "OBSERVADO": {"PENDIENTE"},
+    }
 }
 
 

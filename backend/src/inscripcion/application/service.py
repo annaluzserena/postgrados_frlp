@@ -38,6 +38,11 @@ class LegajoService:
             raise ConflictoLegajo(
                 "El DNI ingresado ya existe dos veces en la cohorte actual", "dni"
             )
+        
+        if await self._repository.dni_tiene_misma_carrera_en_cohorte(datos["cohorte_id"], dni, datos["carrera_elegida"]):
+            raise ConflictoLegajo(
+                "El DNI ingresado ya existe en la cohorte actual con la carrera elegida", "dni"
+            )
 
         datos = dict(datos)
         datos["dni"] = dni
